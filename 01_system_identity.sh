@@ -1,29 +1,33 @@
 #!/bin/bash
 # ==============================================================================
 # Script Name: 01_system_identity.sh
-# Purpose: Displays OS distribution, kernel version, active user, uptime, and OS license.
+# Author: Deepansh Chandra
+# Purpose: Displays OS distribution, kernel, user, home dir, uptime, and date.
 # ==============================================================================
 
 echo "========================================"
 echo "      SYSTEM IDENTITY REPORT            "
+echo "      Author: Deepansh Chandra          "
 echo "========================================"
 
-# 1. Distribution Name (Extracting PRETTY_NAME from os-release)
+# 1. Distribution & Kernel
 DISTRO=$(grep PRETTY_NAME /etc/os-release | cut -d '"' -f 2)
-echo "Distribution : $DISTRO"
-
-# 2. Kernel Version
 KERNEL=$(uname -r)
+echo "Distribution : $DISTRO"
 echo "Kernel Ver.  : $KERNEL"
 
-# 3. Current User
+# 2. User Context (ADDED FOR RUBRIC: Home Directory)
 CURRENT_USER=$(whoami)
+HOME_DIR=$HOME
 echo "Active User  : $CURRENT_USER"
+echo "Home Direct. : $HOME_DIR"
 
-# 4. System Uptime
+# 3. Time Metrics (ADDED FOR RUBRIC: Current Date/Time)
 UPTIME=$(uptime -p)
+CURRENT_DATE=$(date +"%A, %B %d, %Y %T")
+echo "System Time  : $CURRENT_DATE"
 echo "Uptime       : $UPTIME"
 
-# 5. OS License (Linux Kernel is always GPL)
+# 4. OS License 
 echo "OS License   : GNU General Public License (GPL) v2"
 echo "========================================"

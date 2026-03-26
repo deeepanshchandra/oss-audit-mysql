@@ -34,3 +34,4 @@ for DIR in "${TARGET_DIRS[@]}"; do
         echo "----------------------------------------"
     fi
 done
+

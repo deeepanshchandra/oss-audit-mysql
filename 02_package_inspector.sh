@@ -1,36 +1,38 @@
 #!/bin/bash
 # ==============================================================================
 # Script Name: 02_package_inspector.sh
-# Purpose: Checks installation status of key FOSS packages using a case statement.
+# Purpose: Checks FOSS packages, extracts version, and prints their philosophy.
 # ==============================================================================
 
 echo "Initiating FOSS Package Inspection..."
 echo "----------------------------------------"
 
-# We will check for MySQL and a couple of related LAMP stack tools
 PACKAGES=("mysql-server" "apache2" "php")
 
 for PKG in "${PACKAGES[@]}"; do
-    # Check if the package is installed using dpkg
-    if dpkg -l | grep -qw "$PKG"; then
+    # Check if installed using dpkg
+    if dpkg -l | grep -qw "^ii  $PKG"; then
         STATUS="INSTALLED"
+        # (ADDED FOR RUBRIC: Extract the exact version number)
+        VERSION=$(dpkg -s "$PKG" | grep "^Version:" | awk '{print $2}')
     else
         STATUS="NOT INSTALLED"
+        VERSION="N/A"
     fi
 
-    # Case statement to print the purpose of the software
+    # Print the specific version and the philosophical note
     case $PKG in
         "mysql-server")
-            echo "[$STATUS] MySQL: The open-source relational database management system."
+            echo "[$STATUS] MySQL (Ver: $VERSION) - The open-source RDBMS powering the web."
             ;;
         "apache2")
-            echo "[$STATUS] Apache: The open-source HTTP web server."
+            echo "[$STATUS] Apache (Ver: $VERSION) - The web server that built the open internet."
             ;;
         "php")
-            echo "[$STATUS] PHP: The open-source server-side scripting language."
+            echo "[$STATUS] PHP (Ver: $VERSION) - The community-driven scripting language."
             ;;
         *)
-            echo "[$STATUS] $PKG: Unknown package purpose."
+            echo "[$STATUS] $PKG (Ver: $VERSION) - Unknown FOSS utility."
             ;;
     esac
 done
